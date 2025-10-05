@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: smarthelp-postgres
+    environment:
+      POSTGRES_DB: smarthelp_db
+      POSTGRES_USER: smarthelp_user
+      POSTGRES_PASSWORD: smarthelp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - smarthelp-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smarthelp_user -d smarthelp_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Spring Boot Backend
+  backend:
+    build:
+      context: ./backend/SmartHelp
+      dockerfile: Dockerfile
+    container_name: smarthelp-backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/smarthelp_db
+      - SPRING_DATASOURCE_USERNAME=smarthelp_user
+      - SPRING_DATASOURCE_PASSWORD=smarthelp_password
+      - JWT_SECRET=mySecretKey123456789012345678901234567890
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - MAIL_USERNAME=${MAIL_USERNAME:-}
+      - MAIL_PASSWORD=${MAIL_PASSWORD:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - smarthelp-network
+    volumes:
+      - ./uploads:/app/uploads
+
+  # Angular Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smarthelp-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - smarthelp-network
+
+volumes:
+  postgres_data:
+
+networks:
+  smarthelp-network:
+    driver: bridge
