@@ -1,0 +1,261 @@
+.register-container {
+  min-height: 100vh;
+  background: var(--background-light);
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.register-content {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.register-info {
+  flex: 1;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #1976d2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  color: white;
+}
+
+.info-content {
+  max-width: 500px;
+  text-align: center;
+}
+
+.register-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: var(--background-light);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  background: var(--background-white);
+  border: 1px solid var(--border-light);
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.register-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.login-link {
+  text-align: center;
+  margin: 16px 0 0 0;
+  color: #666;
+}
+
+.link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+mat-card-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.header-icon mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--primary-color);
+  background: var(--background-blue-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+mat-card-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+mat-card-subtitle {
+  color: #666;
+  font-size: 16px;
+}
+
+mat-form-field {
+  margin-bottom: 8px;
+}
+
+mat-spinner {
+  margin-right: 8px;
+}
+
+/* New layout styles */
+.register-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 24px 0 16px 0;
+  color: white;
+}
+
+.register-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-item mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.header-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.header-icon mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .register-content {
+    flex-direction: column;
+  }
+
+  .register-info {
+    padding: 40px 20px;
+    min-height: 40vh;
+  }
+
+  .register-form-section {
+    padding: 20px;
+    min-height: 60vh;
+  }
+
+  .register-title {
+    font-size: 2rem;
+  }
+
+  .features-list {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .feature-item {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-info {
+    padding: 30px 15px;
+  }
+
+  .register-form-section {
+    padding: 15px;
+  }
+
+  .register-card {
+    padding: 24px;
+  }
+
+  .features-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Ensure light mode consistency */
+.register-container {
+  background: var(--background-light) !important;
+}
+
+.register-card {
+  background: var(--background-white) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .half-width {
+    width: 100%;
+  }
+}

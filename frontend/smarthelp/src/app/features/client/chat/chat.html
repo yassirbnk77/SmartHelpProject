@@ -1,0 +1,126 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="header-content">
+      <div class="chat-title">
+        <mat-icon>smart_toy</mat-icon>
+        <h1>Assistant IA SmartHelp</h1>
+      </div>
+      <p class="chat-subtitle">Posez vos questions et obtenez de l'aide instantanée</p>
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button (click)="toggleExpanded()" class="expand-btn">
+        <mat-icon>{{ isExpanded ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      </button>
+      <button
+        mat-icon-button
+        (click)="clearChat()"
+        class="clear-btn"
+        title="Effacer la conversation"
+      >
+        <mat-icon>clear_all</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-content" [class.expanded]="isExpanded">
+    <!-- Quick Actions -->
+    <div class="quick-actions" *ngIf="messages.length === 0">
+      <h3>Questions fréquentes</h3>
+      <div class="quick-actions-grid">
+        <button
+          *ngFor="let action of getQuickActions()"
+          mat-stroked-button
+          (click)="sendQuickAction(action)"
+          class="quick-action-btn"
+        >
+          <mat-icon>help_outline</mat-icon>
+          {{ action }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Container -->
+    <div class="messages-container" #messagesContainer>
+      <div *ngFor="let message of messages" class="message-wrapper">
+        <div class="message" [ngClass]="getMessageClass(message)">
+          <div class="message-header">
+            <mat-icon class="sender-icon">
+              {{ message.sender === MessageSender.USER ? 'person' : 'smart_toy' }}
+            </mat-icon>
+            <span class="sender-name">
+              {{ message.sender === MessageSender.USER ? 'Vous' : 'Assistant IA' }}
+            </span>
+            <span class="message-time">{{ formatTimestamp(message.timestamp) }}</span>
+          </div>
+          <div class="message-content">
+            {{ message.content }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading indicator -->
+      <div *ngIf="isLoading" class="message-wrapper">
+        <div class="message ai-message">
+          <div class="message-header">
+            <mat-icon class="sender-icon">smart_toy</mat-icon>
+            <span class="sender-name">Assistant IA</span>
+          </div>
+          <div class="message-content loading">
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>L'assistant réfléchit...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-container">
+        <mat-form-field appearance="outline" class="message-input">
+          <mat-label>Tapez votre message...</mat-label>
+          <textarea
+            matInput
+            [(ngModel)]="newMessage"
+            (keypress)="onKeyPress($event)"
+            placeholder="Posez votre question ici..."
+            rows="1"
+            [disabled]="isLoading"
+          ></textarea>
+        </mat-form-field>
+        <button
+          mat-fab
+          color="primary"
+          (click)="sendMessage()"
+          [disabled]="!newMessage.trim() || isLoading"
+          class="send-btn"
+        >
+          <mat-icon>send</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat History Panel (when expanded) -->
+  <mat-expansion-panel *ngIf="isExpanded && chatHistory.length > 0" class="history-panel">
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        <mat-icon>history</mat-icon>
+        Historique des conversations
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="history-content">
+      <div *ngFor="let message of chatHistory" class="history-message">
+        <div class="history-message-header">
+          <mat-icon class="history-icon">
+            {{ message.sender === MessageSender.USER ? 'person' : 'smart_toy' }}
+          </mat-icon>
+          <span class="history-sender">
+            {{ message.sender === MessageSender.USER ? 'Vous' : 'Assistant IA' }}
+          </span>
+          <span class="history-time">{{ formatTimestamp(message.timestamp) }}</span>
+        </div>
+        <div class="history-message-content">{{ message.content }}</div>
+      </div>
+    </div>
+  </mat-expansion-panel>
+</div>

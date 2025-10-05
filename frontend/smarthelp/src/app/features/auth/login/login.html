@@ -1,0 +1,88 @@
+<div class="login-container">
+  <div class="login-content">
+    <!-- Left side - Title and Description -->
+    <div class="login-info">
+      <div class="info-content">
+        <div class="header-icon">
+          <mat-icon>person</mat-icon>
+        </div>
+        <h1 class="login-title">Connexion</h1>
+        <p class="login-description">
+          Accédez à votre compte SmartHelp et gérez vos tickets de support en toute simplicité.
+        </p>
+        <div class="features-list">
+          <div class="feature-item">
+            <mat-icon>support_agent</mat-icon>
+            <span>Support 24/7</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>security</mat-icon>
+            <span>Sécurité garantie</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>speed</mat-icon>
+            <span>Résolution rapide</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right side - Login Form -->
+    <div class="login-form-section">
+      <mat-card class="login-card">
+        <mat-card-content>
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nom d'utilisateur</mat-label>
+              <input
+                matInput
+                formControlName="username"
+                placeholder="Entrez votre nom d'utilisateur"
+              />
+              <mat-icon matSuffix>person</mat-icon>
+              <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+                Le nom d'utilisateur est requis
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Mot de passe</mat-label>
+              <input
+                matInput
+                type="password"
+                formControlName="password"
+                placeholder="Entrez votre mot de passe"
+              />
+              <mat-icon matSuffix>lock</mat-icon>
+              <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+                Le mot de passe est requis
+              </mat-error>
+              <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+                Le mot de passe doit contenir au moins 6 caractères
+              </mat-error>
+            </mat-form-field>
+
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              class="full-width login-button"
+              [disabled]="loginForm.invalid || isLoading"
+            >
+              <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+              <mat-icon *ngIf="!isLoading">arrow_forward</mat-icon>
+              <span *ngIf="!isLoading">Se connecter</span>
+            </button>
+          </form>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <p class="register-link">
+            Pas encore de compte ?
+            <a routerLink="/register" class="link">Créer un compte</a>
+          </p>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

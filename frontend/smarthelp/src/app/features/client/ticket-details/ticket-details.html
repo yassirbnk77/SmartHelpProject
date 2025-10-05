@@ -1,0 +1,150 @@
+<div class="ticket-details-container" *ngIf="ticket">
+  <!-- Header -->
+  <div class="ticket-header">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-content">
+      <h1>{{ ticket.title }}</h1>
+      <div class="ticket-meta">
+        <mat-chip [color]="getStatusColor(ticket.status)" selected>
+          {{ ticket.status }}
+        </mat-chip>
+        <mat-chip [color]="getPriorityColor(ticket.priority)" selected>
+          {{ ticket.priority }}
+        </mat-chip>
+        <span class="ticket-id">#{{ ticket.id }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticket-content">
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Ticket Description -->
+      <mat-card class="description-card">
+        <mat-card-header>
+          <mat-card-title>Description</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ ticket.description }}</p>
+          <div class="ticket-dates">
+            <small>Créé le: {{ formatDate(ticket.createdAt) }}</small>
+            <small *ngIf="ticket.updatedAt !== ticket.createdAt">
+              Modifié le: {{ formatDate(ticket.updatedAt) }}
+            </small>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Comments Section -->
+      <mat-card class="comments-card">
+        <mat-card-header>
+          <mat-card-title>Commentaires ({{ comments.length }})</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <!-- Add Comment Form -->
+          <form [formGroup]="commentForm" (ngSubmit)="addComment()" class="comment-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Ajouter un commentaire</mat-label>
+              <textarea
+                matInput
+                formControlName="content"
+                rows="3"
+                placeholder="Tapez votre commentaire..."
+              ></textarea>
+            </mat-form-field>
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="commentForm.invalid || isAddingComment"
+            >
+              <mat-spinner *ngIf="isAddingComment" diameter="20"></mat-spinner>
+              <span *ngIf="!isAddingComment">Ajouter</span>
+            </button>
+          </form>
+
+          <!-- Comments List -->
+          <div class="comments-list" *ngIf="comments.length > 0">
+            <div *ngFor="let comment of comments" class="comment-item">
+              <div class="comment-header">
+                <span class="comment-author">{{ comment.authorName || 'Utilisateur' }}</span>
+                <span class="comment-date">{{ formatDate(comment.createdAt) }}</span>
+              </div>
+              <div class="comment-content">{{ comment.content }}</div>
+            </div>
+          </div>
+
+          <div *ngIf="comments.length === 0" class="no-comments">
+            <mat-icon>comment</mat-icon>
+            <p>Aucun commentaire pour le moment</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Attachments -->
+      <mat-card class="attachments-card">
+        <mat-card-header>
+          <mat-card-title>Pièces jointes ({{ attachments.length }})</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <app-file-upload
+            [ticketId]="ticketId"
+            (fileUploaded)="onFileUploaded($event)"
+          ></app-file-upload>
+
+          <div class="attachments-list" *ngIf="attachments.length > 0">
+            <div *ngFor="let attachment of attachments" class="attachment-item">
+              <mat-icon>attach_file</mat-icon>
+              <span class="attachment-name">{{ attachment.fileName }}</span>
+              <button
+                mat-icon-button
+                (click)="downloadAttachment(attachment)"
+                matTooltip="Télécharger"
+              >
+                <mat-icon>download</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="attachments.length === 0" class="no-attachments">
+            <mat-icon>attach_file</mat-icon>
+            <p>Aucune pièce jointe</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Ticket Info -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Informations</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-item"><strong>ID:</strong> {{ ticket.id }}</div>
+          <div class="info-item"><strong>Statut:</strong> {{ ticket.status }}</div>
+          <div class="info-item"><strong>Priorité:</strong> {{ ticket.priority }}</div>
+          <div class="info-item" *ngIf="ticket.assignedAgentId">
+            <strong>Agent assigné:</strong> #{{ ticket.assignedAgentId }}
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="isLoading" class="loading-container">
+  <mat-spinner></mat-spinner>
+  <p>Chargement du ticket...</p>
+</div>
+
+<!-- Error State -->
+<div *ngIf="!ticket && !isLoading" class="error-container">
+  <mat-icon>error</mat-icon>
+  <p>Ticket non trouvé</p>
+  <button mat-raised-button color="primary" (click)="goBack()">Retour à la liste</button>
+</div>

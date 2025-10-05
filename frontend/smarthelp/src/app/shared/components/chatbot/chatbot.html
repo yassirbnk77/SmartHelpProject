@@ -1,0 +1,91 @@
+<!-- Toggle Button - Only show when authenticated and not on auth pages -->
+<button
+  *ngIf="showChatbot"
+  class="chatbot-toggle-btn"
+  (click)="toggleVisibility()"
+  [class.visible]="isVisible"
+  mat-fab
+  color="primary"
+  matTooltip="Ouvrir l'assistant IA"
+>
+  <mat-icon>{{ isVisible ? 'close' : 'message' }}</mat-icon>
+</button>
+
+<!-- Chatbot Container - Only show when authenticated and not on auth pages -->
+<div
+  *ngIf="showChatbot"
+  class="chatbot-container"
+  [class.visible]="isVisible"
+  [class.minimized]="isMinimized"
+>
+  <div class="chatbot-header" (click)="toggleMinimize()">
+    <div class="header-content">
+      <mat-icon>chat</mat-icon>
+      <span>Assistant IA</span>
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button (click)="clearChat()" matTooltip="Nouvelle conversation">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button mat-icon-button (click)="toggleMinimize()">
+        <mat-icon>{{ isMinimized ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="chatbot-content" *ngIf="!isMinimized">
+    <div class="messages-container" #messagesContainer>
+      <div *ngIf="messages.length === 0" class="welcome-message">
+        <mat-icon>waving_hand</mat-icon>
+        <p>Bonjour ! Je suis votre assistant IA. Comment puis-je vous aider aujourd'hui ?</p>
+      </div>
+
+      <div *ngFor="let message of messages" class="message" [ngClass]="getMessageClass(message)">
+        <div class="message-content">
+          <div class="message-text">{{ message.content }}</div>
+          <div class="message-time">{{ formatTimestamp(message.timestamp) }}</div>
+        </div>
+        <div class="message-avatar">
+          <mat-icon *ngIf="message.sender === 'USER'">person</mat-icon>
+          <mat-icon *ngIf="message.sender === 'AI'">smart_toy</mat-icon>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading" class="message ai-message">
+        <div class="message-content">
+          <div class="message-text">
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>L'assistant réfléchit...</span>
+          </div>
+        </div>
+        <div class="message-avatar">
+          <mat-icon>chat</mat-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <mat-form-field appearance="outline" class="message-input">
+        <mat-label>Tapez votre message...</mat-label>
+        <textarea
+          matInput
+          [(ngModel)]="newMessage"
+          (keypress)="onKeyPress($event)"
+          rows="1"
+          [disabled]="isLoading"
+          placeholder="Tapez votre message..."
+        >
+        </textarea>
+      </mat-form-field>
+      <button
+        mat-fab
+        color="primary"
+        (click)="sendMessage()"
+        [disabled]="!newMessage.trim() || isLoading"
+        class="send-button"
+      >
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+.main-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-left: 16px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.menu-button {
+  margin-right: 8px;
+}
+
+.notification-button {
+  margin-right: 8px;
+}
+
+.user-button {
+  margin-right: 8px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.user-avatar mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.user-menu {
+  min-width: 200px;
+}
+
+.user-info {
+  padding: 16px;
+  background: var(--background-blue-light);
+}
+
+.user-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.user-role {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.sidenav-container {
+  height: calc(100vh - 64px);
+  margin-top: 64px;
+}
+
+.sidenav {
+  width: 250px;
+  background: var(--background-light);
+  border-right: 1px solid var(--border-light);
+}
+
+.nav-header {
+  padding: 16px;
+  background: var(--background-orange-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.nav-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.main-content {
+  padding: 24px;
+  background: var(--background-light);
+  min-height: calc(100vh - 64px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sidenav {
+    width: 100%;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .app-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* Light mode only - dark mode styles removed */

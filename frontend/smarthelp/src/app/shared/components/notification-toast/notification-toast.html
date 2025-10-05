@@ -1,0 +1,22 @@
+<div class="notification-container">
+  <div
+    *ngFor="let notification of notifications"
+    class="notification-toast"
+    [ngClass]="getTypeClass(notification.type)"
+    [@slideIn]
+  >
+    <div class="toast-content">
+      <div class="toast-icon">
+        <mat-icon>{{ getIcon(notification.type) }}</mat-icon>
+      </div>
+      <div class="toast-body">
+        <div class="toast-title">{{ notification.title }}</div>
+        <div class="toast-message">{{ notification.message }}</div>
+      </div>
+      <button mat-icon-button class="toast-close" (click)="removeNotification(notification.id)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <mat-progress-bar mode="determinate" [value]="100" class="toast-progress"></mat-progress-bar>
+  </div>
+</div>

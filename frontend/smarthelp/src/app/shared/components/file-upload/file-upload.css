@@ -1,0 +1,147 @@
+.file-upload-card {
+  margin-bottom: 24px;
+}
+
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+.drop-zone:hover {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.drop-zone.drag-over {
+  border-color: #667eea;
+  background: #e8f2ff;
+  transform: scale(1.02);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.drop-icon {
+  font-size: 48px;
+  color: #667eea;
+  margin-bottom: 8px;
+}
+
+.drop-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.drop-subtext {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.file-list {
+  margin-top: 24px;
+}
+
+.file-list h4 {
+  margin: 0 0 16px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.files-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.file-chip mat-icon {
+  font-size: 18px;
+}
+
+.file-name {
+  font-weight: 500;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.upload-progress {
+  margin-top: 24px;
+}
+
+.progress-text {
+  text-align: center;
+  margin: 8px 0 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.uploaded-files {
+  margin-top: 24px;
+}
+
+.uploaded-files h4 {
+  margin: 0 0 16px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.uploaded-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f5e8;
+  color: #2e7d32;
+}
+
+.uploaded-chip mat-icon {
+  font-size: 18px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .drop-zone {
+    padding: 24px 16px;
+  }
+
+  .drop-icon {
+    font-size: 36px;
+  }
+
+  .drop-text {
+    font-size: 16px;
+  }
+
+  .file-name {
+    max-width: 100px;
+  }
+
+  .files-container {
+    gap: 4px;
+  }
+}

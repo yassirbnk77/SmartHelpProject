@@ -1,0 +1,56 @@
+<div class="ticket-list-container">
+  <div class="header">
+    <div class="header-content">
+      <mat-icon class="header-icon">list</mat-icon>
+      <h1>Mes tickets</h1>
+    </div>
+    <button mat-raised-button color="primary" routerLink="/client/create-ticket">
+      <mat-icon>add</mat-icon>
+      Nouveau ticket
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && tickets.length === 0" class="empty-state">
+    <mat-icon>inbox</mat-icon>
+    <p>Aucun ticket trouvé</p>
+    <button mat-raised-button color="primary" routerLink="/client/create-ticket">
+      Créer votre premier ticket
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && tickets.length > 0" class="tickets-grid">
+    <mat-card *ngFor="let ticket of tickets" class="ticket-card" (click)="viewTicket(ticket.id)">
+      <mat-card-content>
+        <div class="ticket-header">
+          <h3>{{ ticket.title }}</h3>
+          <div class="ticket-badges">
+            <mat-chip [color]="getStatusColor(ticket.status)">
+              {{ getStatusLabel(ticket.status) }}
+            </mat-chip>
+            <mat-chip [color]="getPriorityColor(ticket.priority)">
+              {{ getPriorityLabel(ticket.priority) }}
+            </mat-chip>
+          </div>
+        </div>
+        <p class="ticket-description">
+          {{ ticket.description | slice : 0 : 150
+          }}{{ ticket.description.length > 150 ? '...' : '' }}
+        </p>
+        <div class="ticket-footer">
+          <span class="ticket-date">
+            <mat-icon>schedule</mat-icon>
+            {{ ticket.createdAt | date : 'dd/MM/yyyy HH:mm' }}
+          </span>
+          <button mat-button color="primary" [routerLink]="['/client/tickets', ticket.id]">
+            <mat-icon>visibility</mat-icon>
+            Voir détails
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+<div class="create-ticket-container">
+  <div class="header">
+    <button mat-icon-button routerLink="/client" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Créer un nouveau ticket</h1>
+  </div>
+
+  <mat-card class="ticket-form-card">
+    <mat-card-content>
+      <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()" class="ticket-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Titre du ticket</mat-label>
+          <input matInput formControlName="title" placeholder="Résumé du problème" />
+          <mat-error *ngIf="ticketForm.get('title')?.hasError('required')">
+            Le titre est requis
+          </mat-error>
+          <mat-error *ngIf="ticketForm.get('title')?.hasError('minlength')">
+            Le titre doit contenir au moins 5 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Priorité</mat-label>
+          <mat-select formControlName="priority">
+            <mat-option *ngFor="let priority of priorities" [value]="priority.value">
+              <div class="priority-option">
+                <mat-icon [color]="getPriorityColor(priority.value)">
+                  {{ getPriorityIcon(priority.value) }}
+                </mat-icon>
+                <div class="priority-info">
+                  <span class="priority-label">{{ priority.label }}</span>
+                  <span class="priority-description">{{ priority.description }}</span>
+                </div>
+              </div>
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="ticketForm.get('priority')?.hasError('required')">
+            La priorité est requise
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description détaillée</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            rows="6"
+            placeholder="Décrivez votre problème en détail..."
+          >
+          </textarea>
+          <mat-hint>Minimum 10 caractères</mat-hint>
+          <mat-error *ngIf="ticketForm.get('description')?.hasError('required')">
+            La description est requise
+          </mat-error>
+          <mat-error *ngIf="ticketForm.get('description')?.hasError('minlength')">
+            La description doit contenir au moins 10 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <!-- File Upload Section -->
+        <mat-divider class="section-divider"></mat-divider>
+        <div class="file-upload-section">
+          <h3>Pièces jointes (optionnel)</h3>
+          <p class="file-upload-hint">
+            Ajoutez des fichiers pour aider à décrire votre problème (captures d'écran, documents,
+            etc.)
+          </p>
+          <app-file-upload
+            [maxFiles]="5"
+            [maxFileSize]="10485760"
+            [acceptedTypes]="'.jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.txt,.zip,.rar'"
+            (filesUploaded)="onFilesUploaded($event)"
+          ></app-file-upload>
+
+          <!-- Display uploaded files -->
+          <div *ngIf="uploadedFiles.length > 0" class="uploaded-files">
+            <h4>Fichiers uploadés :</h4>
+            <div class="file-list">
+              <div *ngFor="let file of uploadedFiles" class="file-item">
+                <mat-icon>{{ getFileIcon(file.fileName) }}</mat-icon>
+                <span class="file-name">{{ file.fileName }}</span>
+                <span class="file-size">({{ formatFileSize(file.fileSize) }})</span>
+                <button mat-icon-button (click)="removeFile(file.id)" class="remove-file-btn">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/client">Annuler</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="ticketForm.invalid || isLoading"
+          >
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            <span *ngIf="!isLoading">Créer le ticket</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Help Section -->
+  <mat-card class="help-card">
+    <mat-card-header>
+      <mat-icon>help_outline</mat-icon>
+      <mat-card-title>Conseils pour un bon ticket</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ul class="help-list">
+        <li><strong>Titre clair :</strong> Résumez votre problème en quelques mots</li>
+        <li>
+          <strong>Description détaillée :</strong> Expliquez ce qui ne fonctionne pas, quand cela a
+          commencé, et les étapes pour reproduire le problème
+        </li>
+        <li>
+          <strong>Priorité appropriée :</strong> Choisissez la priorité selon l'impact sur votre
+          travail
+        </li>
+        <li>
+          <strong>Pièces jointes :</strong> Ajoutez des captures d'écran ou des fichiers si
+          nécessaire
+        </li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+</div>

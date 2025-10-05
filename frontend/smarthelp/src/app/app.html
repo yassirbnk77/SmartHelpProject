@@ -1,0 +1,14 @@
+<!-- SmartHelp Application -->
+
+<ng-container *ngIf="isAuthPage(); else authenticatedLayout">
+  <router-outlet />
+</ng-container>
+
+<ng-template #authenticatedLayout>
+  <app-navigation>
+    <router-outlet />
+  </app-navigation>
+</ng-template>
+
+<app-chatbot></app-chatbot>
+<app-notification-toast></app-notification-toast>

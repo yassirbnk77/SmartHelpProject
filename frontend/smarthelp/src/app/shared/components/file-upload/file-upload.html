@@ -1,0 +1,78 @@
+<mat-card class="file-upload-card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>cloud_upload</mat-icon>
+    <mat-card-title>Upload de fichiers</mat-card-title>
+    <mat-card-subtitle>Glissez-déposez vos fichiers ou cliquez pour sélectionner</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Drop Zone -->
+    <div
+      class="drop-zone"
+      [class.drag-over]="isDragOver"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <div class="drop-zone-content">
+        <mat-icon class="drop-icon">cloud_upload</mat-icon>
+        <p class="drop-text">Glissez vos fichiers ici</p>
+        <p class="drop-subtext">ou</p>
+        <button mat-raised-button color="primary" (click)="fileInput.click()">
+          <mat-icon>folder_open</mat-icon>
+          Parcourir
+        </button>
+        <input
+          #fileInput
+          type="file"
+          [accept]="acceptedTypes"
+          multiple
+          (change)="onFileSelected($event)"
+          style="display: none"
+        />
+      </div>
+    </div>
+
+    <!-- File List -->
+    <div *ngIf="files.length > 0" class="file-list">
+      <h4>Fichiers sélectionnés ({{ files.length }}/{{ maxFiles }})</h4>
+      <div class="files-container">
+        <mat-chip
+          *ngFor="let file of files; let i = index"
+          [removable]="true"
+          (removed)="removeFile(i)"
+          class="file-chip"
+        >
+          <mat-icon>{{ getFileIcon(file.name) }}</mat-icon>
+          <span class="file-name">{{ file.name }}</span>
+          <span class="file-size">({{ formatFileSize(file.size) }})</span>
+        </mat-chip>
+      </div>
+    </div>
+
+    <!-- Upload Progress -->
+    <div *ngIf="isUploading" class="upload-progress">
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      <p class="progress-text">Upload en cours...</p>
+    </div>
+
+    <!-- Uploaded Files -->
+    <div *ngIf="uploadedFiles.length > 0" class="uploaded-files">
+      <h4>Fichiers uploadés</h4>
+      <div class="files-container">
+        <mat-chip *ngFor="let file of uploadedFiles" class="uploaded-chip">
+          <mat-icon>{{ getFileIcon(file.fileName) }}</mat-icon>
+          <span>{{ file.fileName }}</span>
+        </mat-chip>
+      </div>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions *ngIf="files.length > 0 && !isUploading">
+    <button mat-button (click)="files = []">Effacer</button>
+    <button mat-raised-button color="primary" (click)="uploadFiles()">
+      <mat-icon>upload</mat-icon>
+      Uploader {{ files.length }} fichier(s)
+    </button>
+  </mat-card-actions>
+</mat-card>
