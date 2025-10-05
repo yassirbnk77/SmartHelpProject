@@ -48,7 +48,7 @@ ai:
     api-key: ${OPENAI_API_KEY:your-openai-api-key}
     model: gpt-3.5-turbo
   gemini:
-    api-key: ${GEMINI_API_KEY:AIzaSyAtohE_z45Sk-BPg7O4Lqmqz3-ZbRreUBw}
+    api-key: ${GEMINI_API_KEY:USE YOUR API KEY}
     model: gemini-2.0-flash
 
 file:
